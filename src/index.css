@@ -1,0 +1,34 @@
+/* VOICE  formal and elegant: an executive profile for recruiters
+   IDEA   a printed corporate profile / annual-report bio page
+   PICTURE the portrait, framed in a thin gold rule, in a navy hero
+   COLOUR navy #14243A hero and footer, ivory #F7F5F0 ground, white panels, gold #B69A62 rules
+   TYPE   Playfair Display headings, Inter text
+   LAYOUT hero: text left, portrait right on desktop; portrait under the name on phones */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { @apply bg-ivory text-charcoal font-sans antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; letter-spacing: -0.01em; }
+  ::selection { background: #B69A62; color: #14243A; }
+  :focus-visible { outline: 2px solid #B69A62; outline-offset: 3px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .section { @apply py-20 sm:py-28; }
+  .rule { @apply h-px w-16 bg-gold; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 px-6 text-sm font-medium tracking-wide transition-colors duration-200; }
+  .btn-gold { @apply btn bg-gold text-navy hover:bg-gold-light; }
+  .btn-line { @apply btn border border-ivory/40 text-ivory hover:border-gold hover:text-gold; }
+  .btn-navy { @apply btn bg-navy text-ivory hover:bg-navy-soft; }
+  .tag { @apply inline-block border border-navy/15 bg-white px-2.5 py-1 text-xs text-navy/80; }
+  .field { @apply w-full border border-navy/20 bg-white px-4 py-3 text-base text-charcoal placeholder:text-charcoal/40 transition-colors focus:border-gold focus:outline-none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
